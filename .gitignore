@@ -1,0 +1,28 @@
+# Python / FastAPI
+backend/.venv/
+__pycache__/
+*.py[cod]
+.env
+*.db
+.pytest_cache/
+
+# Raw Datasets & Large ML Artifacts
+image datasets/
+backend/data/
+backend/models/**/*.joblib
+
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+frontend/.dart_tool/
+frontend/build/
+frontend/ios/Pods/
+frontend/macos/Pods/
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/

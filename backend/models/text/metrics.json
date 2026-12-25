@@ -1,0 +1,345 @@
+{
+  "trained_at": "2026-12-25T10:03:49.335471+00:00",
+  "models": {
+    "sms": {
+      "selected_model": "calibrated_linear_svc",
+      "comparison": {
+        "logistic_regression": {
+          "accuracy": 0.9681,
+          "f1_macro": 0.8909,
+          "f1_weighted": 0.9674
+        },
+        "calibrated_linear_svc": {
+          "accuracy": 0.9705,
+          "f1_macro": 0.9002,
+          "f1_weighted": 0.9698
+        }
+      },
+      "labels": [
+        "ham",
+        "spam",
+        "smishing"
+      ],
+      "accuracy": 0.9705,
+      "precision_macro": 0.9143,
+      "recall_macro": 0.888,
+      "f1_macro": 0.9002,
+      "f1_weighted": 0.9698,
+      "classification_report": {
+        "ham": {
+          "precision": 0.9891944990176817,
+          "recall": 0.9990079365079365,
+          "f1-score": 0.9940769990128332,
+          "support": 1008.0
+        },
+        "spam": {
+          "precision": 0.8764044943820225,
+          "recall": 0.78,
+          "f1-score": 0.8253968253968254,
+          "support": 100.0
+        },
+        "smishing": {
+          "precision": 0.8771929824561403,
+          "recall": 0.8849557522123894,
+          "f1-score": 0.8810572687224669,
+          "support": 113.0
+        },
+        "accuracy": 0.9705159705159705,
+        "macro avg": {
+          "precision": 0.9142639919519482,
+          "recall": 0.8879878962401087,
+          "f1-score": 0.9001770310440419,
+          "support": 1221.0
+        },
+        "weighted avg": {
+          "precision": 0.969591573681875,
+          "recall": 0.9705159705159705,
+          "f1-score": 0.9698024315399322,
+          "support": 1221.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1007,
+          0,
+          1
+        ],
+        [
+          9,
+          78,
+          13
+        ],
+        [
+          2,
+          11,
+          100
+        ]
+      ],
+      "train_size": 4883,
+      "test_size": 1221,
+      "binary_safe_vs_threat": {
+        "accuracy": 0.9902,
+        "precision_threat": 0.9951,
+        "recall_threat": 0.9484,
+        "f1_threat": 0.9712
+      }
+    },
+    "scam_type": {
+      "selected_model": "calibrated_linear_svc",
+      "comparison": {
+        "logistic_regression": {
+          "accuracy": 0.8371,
+          "f1_macro": 0.8145,
+          "f1_weighted": 0.8386
+        },
+        "calibrated_linear_svc": {
+          "accuracy": 0.8531,
+          "f1_macro": 0.8224,
+          "f1_weighted": 0.852
+        }
+      },
+      "labels": [
+        "banking",
+        "delivery",
+        "government",
+        "hey mum/dad",
+        "others",
+        "spam",
+        "telecom",
+        "wrong number"
+      ],
+      "accuracy": 0.8531,
+      "precision_macro": 0.8474,
+      "recall_macro": 0.8025,
+      "f1_macro": 0.8224,
+      "f1_weighted": 0.852,
+      "classification_report": {
+        "banking": {
+          "precision": 0.9122242647058824,
+          "recall": 0.9420977693402942,
+          "f1-score": 0.9269203829091758,
+          "support": 2107.0
+        },
+        "delivery": {
+          "precision": 0.9649122807017544,
+          "recall": 0.9565217391304348,
+          "f1-score": 0.9606986899563319,
+          "support": 575.0
+        },
+        "government": {
+          "precision": 0.8681318681318682,
+          "recall": 0.8280922431865828,
+          "f1-score": 0.8476394849785408,
+          "support": 477.0
+        },
+        "hey mum/dad": {
+          "precision": 0.9722222222222222,
+          "recall": 0.9722222222222222,
+          "f1-score": 0.9722222222222222,
+          "support": 36.0
+        },
+        "others": {
+          "precision": 0.7107718405428329,
+          "recall": 0.7389770723104057,
+          "f1-score": 0.7246000864677907,
+          "support": 1134.0
+        },
+        "spam": {
+          "precision": 0.7078189300411523,
+          "recall": 0.5972222222222222,
+          "f1-score": 0.647834274952919,
+          "support": 288.0
+        },
+        "telecom": {
+          "precision": 0.8595505617977528,
+          "recall": 0.7927461139896373,
+          "f1-score": 0.8247978436657682,
+          "support": 386.0
+        },
+        "wrong number": {
+          "precision": 0.7837837837837838,
+          "recall": 0.5918367346938775,
+          "f1-score": 0.6744186046511628,
+          "support": 49.0
+        },
+        "accuracy": 0.8531274742676168,
+        "macro avg": {
+          "precision": 0.8474269689909062,
+          "recall": 0.8024645146369596,
+          "f1-score": 0.8223914487254889,
+          "support": 5052.0
+        },
+        "weighted avg": {
+          "precision": 0.8523434341893245,
+          "recall": 0.8531274742676168,
+          "f1-score": 0.8520265788545321,
+          "support": 5052.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1985,
+          4,
+          12,
+          0,
+          92,
+          4,
+          10,
+          0
+        ],
+        [
+          3,
+          550,
+          0,
+          0,
+          21,
+          1,
+          0,
+          0
+        ],
+        [
+          26,
+          0,
+          395,
+          0,
+          51,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          35,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          140,
+          12,
+          44,
+          1,
+          838,
+          59,
+          33,
+          7
+        ],
+        [
+          7,
+          2,
+          1,
+          0,
+          102,
+          172,
+          4,
+          0
+        ],
+        [
+          15,
+          2,
+          3,
+          0,
+          56,
+          4,
+          306,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18,
+          2,
+          0,
+          29
+        ]
+      ],
+      "train_size": 20204,
+      "test_size": 5052
+    },
+    "lure_principles": {
+      "labels": [
+        "authority",
+        "dishonesty",
+        "distraction",
+        "herd",
+        "kindness",
+        "need and greed",
+        "time/urgency"
+      ],
+      "f1_micro": 0.8156,
+      "f1_macro": 0.6151,
+      "train_size": 19418,
+      "test_size": 4855
+    },
+    "email": {
+      "selected_model": "calibrated_linear_svc",
+      "comparison": {
+        "logistic_regression": {
+          "accuracy": 0.9936,
+          "f1_macro": 0.9831,
+          "f1_weighted": 0.9936
+        },
+        "calibrated_linear_svc": {
+          "accuracy": 0.9946,
+          "f1_macro": 0.9856,
+          "f1_weighted": 0.9946
+        }
+      },
+      "labels": [
+        "phishing",
+        "spam"
+      ],
+      "accuracy": 0.9946,
+      "precision_macro": 0.9905,
+      "recall_macro": 0.9808,
+      "f1_macro": 0.9856,
+      "f1_weighted": 0.9946,
+      "classification_report": {
+        "phishing": {
+          "precision": 0.9852941176470589,
+          "recall": 0.963258785942492,
+          "f1-score": 0.9741518578352181,
+          "support": 626.0
+        },
+        "spam": {
+          "precision": 0.995709755642604,
+          "recall": 0.9983168131662614,
+          "f1-score": 0.9970115801270079,
+          "support": 5347.0
+        },
+        "accuracy": 0.9946425581784698,
+        "macro avg": {
+          "precision": 0.9905019366448314,
+          "recall": 0.9807877995543768,
+          "f1-score": 0.9855817189811129,
+          "support": 5973.0
+        },
+        "weighted avg": {
+          "precision": 0.9946181451645842,
+          "recall": 0.9946425581784698,
+          "f1-score": 0.9946157679464185,
+          "support": 5973.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          603,
+          23
+        ],
+        [
+          9,
+          5338
+        ]
+      ],
+      "train_size": 23890,
+      "test_size": 5973,
+      "supports_ham": false,
+      "note": "Trained on phishing vs spam only (no ham email dataset yet)."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+fastapi[standard]
+sqlalchemy
+pydantic-settings
+python-dotenv
+psycopg[binary]
+pytest
+scikit-learn
+pandas
+numpy
+joblib
+
