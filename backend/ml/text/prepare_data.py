@@ -33,7 +33,9 @@ from pathlib import Path
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-RAW_DIR = PROJECT_ROOT / "image datasets"
+RAW_DIR = PROJECT_ROOT / "text datasets"
+if not RAW_DIR.exists():
+    RAW_DIR = PROJECT_ROOT / "image datasets"
 OUT_DIR = PROJECT_ROOT / "backend" / "data" / "text"
 
 # Ensure local imports work whether run as script or module

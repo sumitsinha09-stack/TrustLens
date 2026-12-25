@@ -4,7 +4,7 @@ Multi-modal scam, phishing, and smishing detection system built with **Python (F
 
 ## Architecture
 
-- **Backend (`backend/`)** — Modular ML pipelines (`text/`, plus planned `image/`, `audio/`, `video/`) served via FastAPI REST APIs.
+- **Backend (`backend/`)** — Modular ML pipelines (`text/`, `image/`, plus planned `audio/`, `video/`) served via FastAPI REST APIs.
 - **Frontend (`frontend/` — planned)** — Cross-platform Flutter UI for both website and mobile app.
 
 ## Project Progress
@@ -18,9 +18,23 @@ Multi-modal scam, phishing, and smishing detection system built with **Python (F
     - **Lure Principles** (multi-label, IMC'25): Micro-F1 `0.8156`, Macro-F1 `0.6151`
     - **Email** (`phishing` vs `spam`*): Accuracy `99.46%`, Macro-F1 `0.9856`
   - Inference wrapper (`predict.py`) ready for FastAPI.
-- [ ] **Phase 2:** FastAPI backend + scan history database
-- [ ] **Phase 3:** Responsive Flutter website & mobile app
-- [ ] **Phase 4:** Image, audio, and video detection modules
+- [x] **Phase 2: Image Tampering Detection Engine (`backend/ml/image/`)**
+  - Canonical JPEG + Error Level Analysis (ELA) pipeline (`ela.py`, `prepare_data.py`) on `CASIA2` (`12,418` unique images, `196` duplicates removed, `0` failures).
+  - Dual-input 6-channel `ResNet18` (RGB + ELA) trained on Apple Silicon MPS (`train.py`) with metrics saved to `backend/models/image/metrics.json`:
+    - **All formats (`n=1,863`):** Accuracy `89.91%`, Macro-F1 `0.8975`, Tampered Recall `94.01%`, ROC-AUC `0.9610`
+    - **Strict JPG-only (`n=1,396`, no format bias):** Accuracy `88.83%`, Macro-F1 `0.8561`, Tampered Recall `93.85%`, ROC-AUC `0.9654`
+  - Inference wrapper (`predict.py`) + visual ELA heatmap generator (`make_visual_ela_bytes`) ready for FastAPI.
+- [x] **Phase 3: FastAPI Backend & Scan History Database (`backend/app/`)**
+  - Config & SQLAlchemy DB layer (`config.py`, `database.py`, `models.py`) — SQLite default (`backend/trustlens.db`), PostgreSQL-ready via `DATABASE_URL` in `.env`.
+  - Lazy-loading `DetectorRegistry` + unified risk-level & multi-modal `fusion.py` helper.
+  - Endpoints:
+    - `GET /api/health` & `GET /api/models`
+    - `POST /api/scan/sms`, `POST /api/scan/email`, `POST /api/scan/image` *(includes optional ELA heatmap PNG base64!)*
+    - `POST /api/scan/audio` & `POST /api/scan/video` *(clean `501` placeholders for Phase 5)*
+    - `GET /api/history`, `GET /api/history/{id}`, `DELETE /api/history/{id}`, `GET /api/stats`
+  - Verified with `pytest` (`6 passed`).
+- [ ] **Phase 4:** Responsive Flutter website & mobile app
+- [ ] **Phase 5:** Audio & video detection modules (+ legitimate `ham` emails)
 
 \* *Legitimate `ham` email dataset can be added later; re-running `train.py` automatically enables `ham` / `spam` / `phishing` classification.*
 
@@ -31,14 +45,25 @@ python3.14 -m venv backend/.venv
 backend/.venv/bin/pip install -r backend/requirements.txt
 ```
 
-## Phase 1 Usage (Text Pipeline)
+## Pipeline Usage
 
-Place raw datasets inside `image datasets/`, then run:
+Place raw datasets inside `text datasets/` and `image dataset/`, then run:
 
 ```bash
+# Phase 1: Text
 backend/.venv/bin/python backend/ml/text/prepare_data.py
 backend/.venv/bin/python backend/ml/text/train.py
 backend/.venv/bin/python backend/ml/text/predict.py
+
+# Phase 2: Image (CASIA2)
+backend/.venv/bin/python backend/ml/image/prepare_data.py
+backend/.venv/bin/python backend/ml/image/train.py
+backend/.venv/bin/python backend/ml/image/predict.py
+# Phase 3: Run FastAPI server (Swagger docs at http://localhost:8000/docs)
+backend/.venv/bin/uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000
+
+# Run API tests
+backend/.venv/bin/python -m pytest backend/tests/test_api.py -v
 ```
 
-Raw datasets (`image datasets/`), processed CSVs (`backend/data/`), and trained `.joblib` binaries are excluded via `.gitignore`.
+Raw datasets (`text datasets/`, `image dataset/`, `datasets/`), processed data (`backend/data/`), and trained model binaries (`*.joblib`, `*.pt`, `*.pth`) are excluded via `.gitignore`.

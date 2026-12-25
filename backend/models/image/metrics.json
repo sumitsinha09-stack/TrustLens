@@ -1,0 +1,124 @@
+{
+  "trained_at": "2026-12-25T15:13:36.328643+00:00",
+  "dataset": "CASIA2",
+  "architecture": "resnet18_rgb_ela_6ch",
+  "device": "mps",
+  "epochs": 8,
+  "best_epoch": 7,
+  "training_seconds": 1216.2,
+  "labels": [
+    "authentic",
+    "tampered"
+  ],
+  "split_sizes": {
+    "train": 8692,
+    "val": 1863,
+    "test": 1863,
+    "test_jpg_only": 1396
+  },
+  "test_all": {
+    "count": 1863,
+    "accuracy": 0.8991,
+    "precision_tampered": 0.8356,
+    "recall_tampered": 0.9401,
+    "f1_tampered": 0.8848,
+    "f1_macro": 0.8975,
+    "roc_auc": 0.961,
+    "confusion_matrix": [
+      [
+        953,
+        142
+      ],
+      [
+        46,
+        722
+      ]
+    ]
+  },
+  "test_jpg_only": {
+    "count": 1396,
+    "accuracy": 0.8883,
+    "precision_tampered": 0.6792,
+    "recall_tampered": 0.9385,
+    "f1_tampered": 0.788,
+    "f1_macro": 0.8561,
+    "roc_auc": 0.9654,
+    "confusion_matrix": [
+      [
+        950,
+        137
+      ],
+      [
+        19,
+        290
+      ]
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6477,
+      "val_acc": 0.7354,
+      "val_f1_macro": 0.7065,
+      "val_roc_auc": 0.8533,
+      "seconds": 154.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4746,
+      "val_acc": 0.7783,
+      "val_f1_macro": 0.7783,
+      "val_roc_auc": 0.8804,
+      "seconds": 150.3
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.406,
+      "val_acc": 0.8374,
+      "val_f1_macro": 0.836,
+      "val_roc_auc": 0.9116,
+      "seconds": 150.5
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3618,
+      "val_acc": 0.8819,
+      "val_f1_macro": 0.879,
+      "val_roc_auc": 0.9522,
+      "seconds": 154.7
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3115,
+      "val_acc": 0.7815,
+      "val_f1_macro": 0.7575,
+      "val_roc_auc": 0.9288,
+      "seconds": 151.1
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.2881,
+      "val_acc": 0.8824,
+      "val_f1_macro": 0.8809,
+      "val_roc_auc": 0.9516,
+      "seconds": 150.4
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.2619,
+      "val_acc": 0.9045,
+      "val_f1_macro": 0.9029,
+      "val_roc_auc": 0.9684,
+      "seconds": 150.5
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2451,
+      "val_acc": 0.9018,
+      "val_f1_macro": 0.8999,
+      "val_roc_auc": 0.9687,
+      "seconds": 153.4
+    }
+  ],
+  "note": "JPG-only test evaluates authentic .jpg vs tampered .jpg strictly to verify tampering detection without file-format (.tif vs .jpg) bias."
+}

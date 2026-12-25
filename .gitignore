@@ -8,8 +8,16 @@ __pycache__/
 
 # Raw Datasets & Large ML Artifacts
 image datasets/
+text datasets/
+image dataset/
+datasets/
 backend/data/
 backend/models/**/*.joblib
+backend/models/**/*.pt
+backend/models/**/*.pth
+*.joblib
+*.pt
+*.pth
 
 # Flutter / Dart
 .dart_tool/
