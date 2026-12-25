@@ -33,7 +33,11 @@ Multi-modal scam, phishing, and smishing detection system built with **Python (F
     - `POST /api/scan/audio` & `POST /api/scan/video` *(clean `501` placeholders for Phase 5)*
     - `GET /api/history`, `GET /api/history/{id}`, `DELETE /api/history/{id}`, `GET /api/stats`
   - Verified with `pytest` (`6 passed`).
-- [ ] **Phase 4:** Responsive Flutter website & mobile app
+- [x] **Phase 4: Responsive Flutter Website & Mobile App (`frontend/`)**
+  - Friendly companion UI with twilight-purple theme, warm-cream dashed dropzone cards, honey-gold CTAs, circular risk gauge, and 3 custom **LensBot** mascot illustrations (`mascot_detective.jpg`, `mascot_alert.jpg`, `mascot_safe.jpg`).
+  - Responsive navigation: top pill bar on Web/Desktop (`Scan`, `My History`, `Insights`, `How to Spot Scams`) and bottom bar + dedicated Verdict page on Mobile.
+  - Supports **SMS**, **Email**, and **Image** (with **Original ↔ ELA Heatmap** toggle!) live, plus **Audio** and **Video** coming-soon slots, Quick-Sample demo tags, history filters, live model accuracy cards, and editable backend URL dialog.
+  - Verified with `flutter analyze` (0 issues), `flutter test` (passed), and `flutter build web` (`build/web`).
 - [ ] **Phase 5:** Audio & video detection modules (+ legitimate `ham` emails)
 
 \* *Legitimate `ham` email dataset can be added later; re-running `train.py` automatically enables `ham` / `spam` / `phishing` classification.*
@@ -64,6 +68,9 @@ backend/.venv/bin/uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 80
 
 # Run API tests
 backend/.venv/bin/python -m pytest backend/tests/test_api.py -v
+
+# Phase 4: Run Flutter website / mobile app
+cd frontend && flutter run -d chrome
 ```
 
 Raw datasets (`text datasets/`, `image dataset/`, `datasets/`), processed data (`backend/data/`), and trained model binaries (`*.joblib`, `*.pt`, `*.pth`) are excluded via `.gitignore`.
